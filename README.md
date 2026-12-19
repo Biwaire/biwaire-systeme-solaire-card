@@ -18,7 +18,7 @@ La carte reprend tout le fonctionnement de la **Biwaire Maison Card** : mêmes t
 
 ```yaml
 type: custom:biwaire-systeme-solaire-card
-brand: zendure        # ou izypower / isypower
+brand: zendure
 ```
 
 Laisse la détection automatique faire, puis corrige dans l'éditeur visuel ou en YAML les capteurs qui ne sont pas bons.
