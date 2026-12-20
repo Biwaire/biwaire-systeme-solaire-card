@@ -75,6 +75,21 @@ Les anneaux lumineux sont dessinés par la carte et légèrement inclinés, pour
 tilt: 16
 ```
 
+**Le Soleil qui pétille** : quand la production solaire dépasse un seuil, le Soleil s'illumine, lance des étincelles et des éruptions. Plus la production monte, plus ça pétille. Le capteur de production est détecté automatiquement (tu peux le corriger dans l'éditeur).
+
+```yaml
+sun_sparkle: true      # false pour désactiver
+sun_threshold: 1000    # seuil en watts (1000 par défaut ; 0 = toujours actif, pratique pour tester la nuit)
+```
+
+**Les astéroïdes** du décor dérivent lentement en tournant sur eux-mêmes, et des étoiles filantes passent de temps en temps. Pour les désactiver :
+
+```yaml
+asteroids: false
+```
+
+Toutes les animations se mettent en pause quand la carte n'est pas visible à l'écran.
+
 ## Licence
 
 [CC BY-NC-SA 4.0](LICENSE) : partage et modification autorisés, sans usage commercial, en citant l'auteur et sous la même licence.
