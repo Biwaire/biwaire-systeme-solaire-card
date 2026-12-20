@@ -69,6 +69,12 @@ Les planètes flottent doucement, le Soleil pulse et des étoiles scintillent. E
 orbit: true
 ```
 
+Les anneaux lumineux sont dessinés par la carte et légèrement inclinés, pour donner de la profondeur : les planètes qui passent derrière le Soleil montent un peu plus haut. Tu peux régler l'inclinaison (12° par défaut, 0 pour des anneaux à plat) :
+
+```yaml
+tilt: 16
+```
+
 ## Licence
 
 [CC BY-NC-SA 4.0](LICENSE) : partage et modification autorisés, sans usage commercial, en citant l'auteur et sous la même licence.
