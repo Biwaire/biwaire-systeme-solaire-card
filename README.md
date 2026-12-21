@@ -61,15 +61,39 @@ green_from: 15   # la planète commence à verdir (%)
 green_full: 95   # la planète est entièrement verte (%)
 ```
 
+Tu n'as pas 8 batteries mais tu veux voir tout le système solaire ? Coche **« Afficher les 8 planètes, même sans 8 batteries »** dans l'éditeur (rubrique Batteries), ou ajoute :
+
+```yaml
+all_planets: true
+```
+
+Les planètes sans batterie s'affichent quand même (grises, sans niveau ni texte) et tournent aussi si l'option `orbit` est activée. Tes batteries gardent leur planète.
+
+Tu veux que ces planètes sans batterie soient entièrement vertes, comme éclairées ? Coche **« Planètes sans batterie : les afficher toutes vertes »** (à utiliser avec l'option précédente), ou ajoute :
+
+```yaml
+all_planets: true
+empty_green: true
+```
+
 ### Animations
 
-Les planètes flottent doucement, le Soleil pulse et des étoiles scintillent. En option, les planètes tournent autour du Soleil (elles passent devant puis derrière lui) sans jamais se toucher. À partir de 5 planètes, les watts ne sont plus affichés sous chaque planète, pour garder de la place ; ils restent dans la carte Batteries en bas :
+Le Soleil pulse et des étoiles scintillent. En option, les planètes tournent autour du Soleil (elles passent devant puis derrière lui) sans jamais se toucher. Chaque planète reste sur son anneau, dans l'ordre du système solaire : Mercure sur l'anneau le plus proche du Soleil, Neptune sur le plus éloigné. Les anneaux sont bien séparés et ne se touchent jamais. Une traînée lumineuse éclaire l'anneau que chaque planète est en train de suivre. À partir de 5 planètes, les watts ne sont plus affichés sous chaque planète, pour garder de la place ; ils restent dans la carte Batteries en bas :
 
 ```yaml
 orbit: true
 ```
 
-Les anneaux lumineux sont dessinés par la carte et légèrement inclinés, pour donner de la profondeur : les planètes qui passent derrière le Soleil montent un peu plus haut. Tu peux régler l'inclinaison (12° par défaut, 0 pour des anneaux à plat) :
+Quand les planètes sont en mouvement, un **curseur de vitesse** (🐢 / 🐇) apparaît à droite de la carte, au-dessus du bouton plein écran : 100 % au milieu, plus lent en bas, plus rapide en haut. Un double-clic revient à la vitesse de départ. Le réglage est gardé sur chaque appareil.
+
+La vitesse de départ et l'affichage du curseur se règlent dans l'éditeur, ou avec :
+
+```yaml
+orbit_speed: 50       # vitesse de départ en % : 100 = normale (un tour en 70 secondes), 50 = deux fois plus lent (de 10 à 500)
+speed_slider: false   # pour cacher le curseur de la carte
+```
+
+Les anneaux lumineux sont dessinés par la carte et légèrement inclinés, pour donner de la profondeur : les planètes qui passent derrière le Soleil montent un peu plus haut. Tu peux régler l'inclinaison (12° par défaut quand les planètes tournent, 0 pour des anneaux à plat). L'inclinaison marche aussi quand les planètes ne tournent pas : sans réglage, les anneaux restent à plat ; avec `tilt`, ils s'inclinent même sans l'option `orbit`, et les planètes suivent l'inclinaison (elles restent alignées sur les anneaux) :
 
 ```yaml
 tilt: 16
