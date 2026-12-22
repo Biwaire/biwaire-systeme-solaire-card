@@ -4,7 +4,23 @@ Un système solaire dans Home Assistant : **une planète par batterie** (jusqu'�
 
 ![Aperçu](images/apercu.jpg)
 
-La carte reprend tout le fonctionnement de la **Biwaire Maison Card** : mêmes tuiles en haut (Solaire, Maison, Batteries, Extérieur, Réseau, jusqu'à 3 voitures, ECS, chauffage, piscine, caméras), mêmes panneaux avec la flèche ▾, mêmes commandes (chauffage, chauffe-eau, borne, piscine, réglages des batteries, scripts), même alerte de dépassement réseau et même éditeur visuel. **Ta configuration de la carte Maison fonctionne telle quelle.**
+La carte reprend tout le fonctionnement de la **Biwaire Maison Card** : mêmes tuiles en haut (Solaire, Maison, Batteries, Extérieur, Réseau, jusqu'à 3 voitures, ECS, chauffage, piscine, caméras), mêmes panneaux avec la flèche ▾, mêmes commandes (chauffage, chauffe-eau, piscine, réglages des batteries, scripts), même alerte de dépassement réseau et même éditeur visuel. **Ta configuration de la carte Maison fonctionne telle quelle.**
+
+## Aperçus
+
+Fenêtre Lumières (PC / tablette) :
+
+![Lumières](images/apercu-lumieres.jpg)
+
+Carte liée (ici la carte de borne) ouverte sans quitter la carte :
+
+![Carte liée](images/apercu-carte-liee.jpg)
+
+Petit smartphone en portrait, chaque tuile ouvre sa propre fenêtre :
+
+![Fenêtre smartphone](images/apercu-fenetre-smartphone.jpg)
+
+*Les valeurs affichées sont des données de démonstration.*
 
 ## Installation
 
@@ -25,6 +41,24 @@ Laisse la détection automatique faire, puis corrige dans l'éditeur visuel ou e
 
 Pour reprendre ta carte Maison : copie sa configuration et remplace seulement la ligne `type:`. La photo du véhicule (`vehicle.image`) n'est pas utilisée ici.
 
+### Tuiles du haut : flèches de défilement
+
+Les tuiles restent sur **une seule ligne** : de petites flèches ‹ › apparaissent juste en dessous quand il y en a plus que la place disponible, et tu peux aussi les faire glisser au doigt ou à la souris (elles se calent toutes seules, aucune tuile coupée). Appui long sur une tuile puis glisser pour changer son ordre.
+
+### Smartphone et tablette (mode portrait)
+
+Sur un téléphone ou une tablette tenue debout, la carte change de disposition toute seule : 4 tuiles en haut (les autres défilent avec les flèches), le système solaire (avec l'image d'origine) au milieu, puis les cartes du bas rangées par deux. À droite, sous les tuiles : la flèche, le menu et le curseur de vitesse. Rien à régler : sur grand écran ou en paysage, tu retrouves la disposition habituelle.
+
+Le fond change aussi en portrait : une image d'espace verticale, nette, à la place de l'image paysage floutée.
+
+En plein écran, la carte remplit toute la hauteur de l'écran : les orbites s'agrandissent pour occuper la place. Hors plein écran, elle fait pareil si elle est seule sur sa page (vue de type « Panneau »).
+
+![Aperçu portrait](images/apercu-portrait.jpg)
+
+Le bouton ⛶, en haut à droite au-dessus des tuiles, passe la carte en plein écran. Il devient alors un ✕ au même endroit : touche-le pour sortir. Si tu fais pivoter ton téléphone en plein écran, la carte reprend la disposition paysage. Sur ordinateur, le bouton est en bas à droite.
+
+Pour la forcer : éditeur visuel, « Disposition de la carte » (Automatique / Toujours en portrait / Toujours en paysage), ou `layout: portrait` / `layout: landscape` dans le YAML. En portrait, l'inclinaison des anneaux est choisie toute seule selon la place (26° au maximum) ; règle `tilt` pour la fixer toi-même.
+
 ### Les voitures (jusqu'à 3)
 
 ```yaml
@@ -39,6 +73,39 @@ car2:
 car3:
   name: Voiture 3
   soc: sensor.xxx_voiture3_batterie
+```
+
+### Les lumières
+
+Un petit bouton menu (icône liste) apparaît en haut à droite, sous les tuiles, dès que tu choisis des lumières ou des prises dans l'éditeur visuel (rubrique « Lumières et prises », le champ propose les entités pendant la saisie). Il ouvre la fenêtre **Lumières et prises** : un onglet par pièce, des cartes avec un interrupteur pour allumer/éteindre d'un appui, « Tout allumer / Tout éteindre » et le bouton **⚙ Luminosité et couleurs**, qui ouvre le détail où, pour chaque lumière :
+- un interrupteur pour allumer / éteindre (et « Tout allumer / Tout éteindre » en haut)
+- un curseur de **luminosité**
+- un curseur de **blanc chaud ↔ froid**
+- des pastilles de **couleur** et un sélecteur pour toutes les couleurs
+
+Tu peux aussi y mettre tes **prises connectées et disjoncteurs** (entités `switch.…`, par exemple pour le sapin et les guirlandes de Noël) : ils ont leur interrupteur. Seuls les réglages que ta lumière sait faire sont proposés (une lampe sans couleur n'affiche pas les couleurs). Un appui sur le nom ouvre la fiche de la lumière dans Home Assistant.
+
+**Par pièce** : dans l'éditeur, rubrique « Lumières et prises », bouton « Ajouter » sous « Pièces » : un nom + les lumières de la pièce, autant de pièces que tu veux. La fenêtre affiche alors un onglet par pièce (Extérieur, Chambre…), plus « Autres » pour les lumières sans pièce et « Toutes ». « Tout allumer / Tout éteindre » agit sur la pièce affichée.
+
+```yaml
+light_rooms:
+  - name: Extérieur
+    entities:
+      - switch.xxx_guirlandes
+      - light.xxx_terrasse
+  - name: Chambre
+    entities:
+      - light.xxx_chambre_1
+```
+
+Sans pièce, tout reste dans une seule liste :
+
+```yaml
+lights:
+  - light.xxx_salon
+  - switch.xxx_sapin_noel
+  - entity: light.xxx_bureau
+    name: Bureau
 ```
 
 ### Les cartes du bas
@@ -90,6 +157,8 @@ La vitesse de départ et l'affichage du curseur se règlent dans l'éditeur, ou 
 
 ```yaml
 orbit_speed: 50       # vitesse de départ en % : 100 = normale (un tour en 70 secondes), 50 = deux fois plus lent (de 10 à 500)
+opacity_top: 100      # transparence des tuiles du haut en % (100 = comme avant, moins = plus transparent)
+opacity_bottom: 55    # transparence des cartes du bas en % (55 par défaut, 0 = totalement transparent)
 speed_slider: false   # pour cacher le curseur de la carte
 ```
 
@@ -125,3 +194,21 @@ Le support est donné uniquement pour la version officielle, non modifiée, de c
 ## 💬 Communauté
 
 Une question, une idée, besoin d'aide ? Rejoins le groupe Facebook **Cartes Home Assistant et entraide Biwaire & Tazzdel** : https://www.facebook.com/share/g/1CZotd3ZxV/
+
+## Cartes liées (ouvrir une autre carte sans quitter celle-ci)
+
+Tu peux ajouter des boutons qui ouvrent une autre carte (par exemple ta carte de borne) dans une fenêtre, sans quitter la carte Système Solaire. Chaque bouton apparaît comme une tuile en haut. Dans l'éditeur visuel : **Cartes liées** → *Ajouter* → un nom, puis la configuration de l'autre carte. En YAML :
+
+```yaml
+linked_cards:
+  - name: Borne
+    card:
+      type: custom:biwaire-borne-card
+      # … la configuration de l'autre carte, comme dans son propre éditeur
+```
+
+L'autre carte doit être installée dans Home Assistant. Elle reste branchée en direct et se ferme avec la croix ou en touchant à côté.
+
+## Petit smartphone en portrait
+
+Sur un petit écran de smartphone tenu à la verticale (moins de 600 px de large), chaque tuile ouvre sa fenêtre au centre de l'écran, comme dans la carte Energy Scene : titre en capitales, texte agrandi, fond assombri, et on la ferme avec la croix ou en touchant à côté. Sur tablette et sur ordinateur, rien ne change.
