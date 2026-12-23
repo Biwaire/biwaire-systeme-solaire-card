@@ -264,22 +264,25 @@ planet_names: false   # pour cacher toutes les bulles (affichées par défaut)
 
 ## Mode léger (iPhone, iPad, tablettes Android et appareils lents)
 
-Sur un appareil modeste, l'animation peut saccader (une tablette Android d'entrée de gamme, par exemple), ou la page de Home Assistant peut se recharger toute seule sur certains iPhone quand la carte demande trop de mémoire. Le mode léger allège tout :
+Sur un appareil modeste, l'animation peut saccader (une tablette Android d'entrée de gamme, par exemple), ou la page de Home Assistant peut se recharger toute seule sur certains iPhone quand la carte demande trop de mémoire. Le mode léger a **trois niveaux** : tu prends le plus faible qui règle ton problème.
 
-- plus de flous derrière les tuiles ni de lueur sur les anneaux ;
-- l'animation passe à 30 images par seconde au lieu de 60 ;
-- moins de cailloux dans la ceinture d'astéroïdes (décor Cosmos) ;
-- une étoile qui scintille sur deux, et plus de filtre sur le fond.
+| Niveau | Ce qui est allégé |
+|---|---|
+| `faible` | plus de flous derrière les tuiles ni de lueur sur les anneaux |
+| `moyen` | + animation à 30 images par seconde, moins de cailloux dans la ceinture, une étoile qui scintille sur deux, plus de filtre sur le fond |
+| `max` | + 20 images par seconde, plus de ceinture d'astéroïdes, plus d'étoiles qui scintillent ni d'étoiles filantes, plus d'étincelles sur le Soleil, un astéroïde sur deux |
 
-Il n'est **pas activé par défaut** : sur un ordinateur ou un appareil récent, tu gardes tous les effets. Si ça saccade ou si la page se recharge, active-le dans l'éditeur (« Affichage et options » → « Mode léger »), ou en YAML :
+Il n'est **pas activé par défaut** : sur un ordinateur ou un appareil récent, tu gardes tous les effets. Dans l'éditeur visuel : « Affichage et options » → « Mode léger ». En YAML :
 
 ```yaml
-light: true   # mode léger (désactivé par défaut)
+light: moyen   # faible, moyen ou max (absent = désactivé)
 ```
 
-Un appareil récent n'en a peut-être pas besoin : essaie d'abord sans, et active-le seulement si tu en as besoin.
+L'ancien réglage `light: true` fonctionne toujours : il correspond à `faible`.
 
-Si ça saccade encore, désactive aussi dans l'éditeur « Planètes qui tournent », « Soleil qui pétille », « Astéroïdes » et « Pluie, neige et éclairs animés » (en YAML : `orbit: false`, `sun_sparkle: false`, `asteroids: false`, `effects: false`).
+Un appareil récent n'en a peut-être pas besoin : essaie d'abord sans, puis monte d'un niveau seulement si ça saccade ou si la page se recharge.
+
+Si ça saccade encore en `max`, désactive aussi dans l'éditeur « Planètes qui tournent » et « Pluie, neige et éclairs animés » (en YAML : `orbit: false`, `effects: false`).
 
 ## Cartes liées (ouvrir une autre carte sans quitter celle-ci)
 
