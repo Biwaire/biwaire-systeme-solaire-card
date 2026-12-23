@@ -1,10 +1,24 @@
 # Biwaire Système Solaire Card
 
-Un système solaire dans Home Assistant : **une planète par batterie** (jusqu'à 8). Elle est sombre quand la batterie est vide, puis elle verdit et devient habitable à mesure qu'elle se charge. Chaque planète a son propre aspect.
+Un système solaire dans Home Assistant : **une planète par batterie** (jusqu'à 9, avec Pluton). Elle est sombre quand la batterie est vide, puis elle verdit et devient habitable à mesure qu'elle se charge. Chaque planète a son propre aspect.
 
 ![Aperçu](images/apercu.jpg)
 
 La carte reprend tout le fonctionnement de la **Biwaire Maison Card** : mêmes tuiles en haut (Solaire, Maison, Batteries, Extérieur, Réseau, jusqu'à 3 voitures, ECS, chauffage, piscine, caméras), mêmes panneaux avec la flèche ▾, mêmes commandes (chauffage, chauffe-eau, piscine, réglages des batteries, scripts), même alerte de dépassement réseau et même éditeur visuel. **Ta configuration de la carte Maison fonctionne telle quelle.**
+
+## Deux décors au choix
+
+Le décor classique reste celui par défaut : rien ne change pour ceux qui ont déjà la carte. Pour passer au décor **Cosmos** (galaxies, nébuleuses, comète autour du Soleil), choisis « Décor de fond » dans l'éditeur visuel, ou en YAML :
+
+```yaml
+decor: cosmos   # classique (par défaut) ou cosmos
+```
+
+Le décor Cosmos ajoute aussi, tant que tu ne les coupes pas : la **Lune** qui tourne autour de la Terre et une **ceinture d'astéroïdes** en anneau autour du Soleil (mode orbite). Chacune se coupe avec une case dans l'éditeur, ou `moon: false` / `belt: false` en YAML. Tu peux aussi les activer avec le décor classique (`moon: true`, `belt: true`).
+
+**Pluton** est la 9ᵉ planète : elle apparaît à partir de 9 batteries.
+
+![Décor Cosmos](images/apercu-cosmos.jpg)
 
 ## Aperçus
 
@@ -209,7 +223,7 @@ orbit: false        # planètes qui tournent (elles restent fixes)
 
 ## Déplacer les tuiles et les cartes
 
-Fais un appui long (une demi-seconde) sur une tuile du haut ou sur une carte du bas, puis glisse-la à l'endroit voulu : les autres se décalent pour lui faire de la place, et l'ordre est retenu sur cet appareil. Un simple appui ouvre toujours les détails. Le déplacement des cartes du bas marche en paysage ; en portrait, elles gardent leur ordre. Pour le couper, décoche « Déplacer les tuiles du haut » ou « Déplacer les cartes du bas » dans l'éditeur, ou en YAML :
+Fais un appui long (une demi-seconde) sur une tuile du haut ou sur une carte du bas, puis glisse-la à l'endroit voulu : les autres se décalent pour lui faire de la place, et l'ordre est retenu sur cet appareil. Un simple appui ouvre toujours les détails. Cela marche aussi en portrait : les cartes du bas se déplacent dans la grille, sur deux colonnes. Pour le couper, décoche « Déplacer les tuiles du haut » ou « Déplacer les cartes du bas » dans l'éditeur, ou en YAML :
 
 ```yaml
 move_tiles: false   # tuiles du haut fixes
@@ -225,6 +239,8 @@ hide_tiles: [sol, ext, cam]   # sol, hou, bat, ext, grd, ev, ev2, ev3, ecs, pac,
 hide_cards: [ev, grd]         # bat, ext, grd, hou, ev
 ```
 
+En paysage comme en portrait, les cartes qui restent gardent la taille qu'elles avaient et se placent au centre, à gauche ou à droite (option « Position des cartes du bas »).
+
 Les cartes du bas qui restent gardent leur taille d'origine. Tu choisis où elles se placent avec « Position des cartes du bas » dans l'éditeur (au centre par défaut, à gauche ou à droite), ou en YAML : `bottom_align: left` (ou `right`, `center`).
 
 Pour tout cacher d'un coup en bas, l'option `bottom_cards: false` existe toujours.
@@ -233,25 +249,37 @@ Pour tout cacher d'un coup en bas, l'option `bottom_cards: false` existe toujour
 
 À la souris, une petite bulle donne le nom de ce qui est sous le pointeur, avec une courte phrase pour comprendre : les planètes, le Soleil, les astéroïdes, les étoiles filantes, les étoiles, les galaxies et les nébuleuses du fond.
 
-Au doigt : un appui sur une étoile, le Soleil, une galaxie, etc. affiche la bulle quelques secondes. Sur une planète, un appui court ouvre les détails comme avant, et un **appui long** affiche son nom.
+Au doigt : reste appuyé sur une étoile, le Soleil, une galaxie, une nébuleuse, etc. : la bulle reste affichée tant que ton doigt est posé, puis encore deux secondes. Ça marche aussi en portrait, sur tout le décor, y compris sur les étoiles brillantes du fond. Sur une planète, un appui court ouvre les détails comme avant, et un **appui long** affiche son nom.
+
+<table>
+<tr><td width="50%"><img src="images/apercu-nom-planete.jpg" alt="Une planète"><br><sub>Une planète</sub></td><td width="50%"><img src="images/apercu-nom-soleil.jpg" alt="Le Soleil"><br><sub>Le Soleil</sub></td></tr>
+<tr><td width="50%"><img src="images/apercu-nom-nebuleuse.jpg" alt="Une nébuleuse"><br><sub>Une nébuleuse</sub></td><td width="50%"><img src="images/apercu-nom-asteroides.jpg" alt="Des astéroïdes"><br><sub>Des astéroïdes</sub></td></tr>
+<tr><td width="50%"><img src="images/apercu-nom-etoile.jpg" alt="Une étoile"><br><sub>Une étoile</sub></td><td width="50%"><img src="images/apercu-nom-galaxie.jpg" alt="Une galaxie (décor Cosmos)"><br><sub>Une galaxie (décor Cosmos)</sub></td></tr>
+<tr><td width="50%"><img src="images/apercu-nom-comete.jpg" alt="La comète (décor Cosmos)"><br><sub>La comète (décor Cosmos)</sub></td><td></td></tr>
+</table>
 
 ```yaml
 planet_names: false   # pour cacher toutes les bulles (affichées par défaut)
 ```
 
-## Mode léger (iPhone, iPad et appareils lents)
+## Mode léger (iPhone, iPad, tablettes Android et appareils lents)
 
-Sur certains iPhone, la page de Home Assistant peut se recharger toute seule quand la carte demande trop de mémoire. Le mode léger retire les flous derrière les tuiles et la lueur des anneaux, pour alléger l'affichage.
+Sur un appareil modeste, l'animation peut saccader (une tablette Android d'entrée de gamme, par exemple), ou la page de Home Assistant peut se recharger toute seule sur certains iPhone quand la carte demande trop de mémoire. Le mode léger allège tout :
 
-Il n'est **pas activé par défaut** : sur Android et ordinateur, tu gardes tous les effets. Si tu as un iPhone ou un iPad et que la page se recharge toute seule, active-le dans l'éditeur (« Affichage et options » → « Mode léger »), ou en YAML :
+- plus de flous derrière les tuiles ni de lueur sur les anneaux ;
+- l'animation passe à 30 images par seconde au lieu de 60 ;
+- moins de cailloux dans la ceinture d'astéroïdes (décor Cosmos) ;
+- une étoile qui scintille sur deux, et plus de filtre sur le fond.
+
+Il n'est **pas activé par défaut** : sur un ordinateur ou un appareil récent, tu gardes tous les effets. Si ça saccade ou si la page se recharge, active-le dans l'éditeur (« Affichage et options » → « Mode léger »), ou en YAML :
 
 ```yaml
 light: true   # mode léger (désactivé par défaut)
 ```
 
-Un iPhone récent n'en a peut-être pas besoin : essaie d'abord sans, et active-le seulement si tu as des rechargements.
+Un appareil récent n'en a peut-être pas besoin : essaie d'abord sans, et active-le seulement si tu en as besoin.
 
-Si ça recharge encore, désactive aussi dans l'éditeur « Planètes qui tournent », « Soleil qui pétille », « Astéroïdes » et « Pluie, neige et éclairs animés » (en YAML : `orbit: false`, `sun_sparkle: false`, `asteroids: false`, `effects: false`).
+Si ça saccade encore, désactive aussi dans l'éditeur « Planètes qui tournent », « Soleil qui pétille », « Astéroïdes » et « Pluie, neige et éclairs animés » (en YAML : `orbit: false`, `sun_sparkle: false`, `asteroids: false`, `effects: false`).
 
 ## Cartes liées (ouvrir une autre carte sans quitter celle-ci)
 
