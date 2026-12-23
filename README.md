@@ -195,6 +195,64 @@ Le support est donné uniquement pour la version officielle, non modifiée, de c
 
 Une question, une idée, besoin d'aide ? Rejoins le groupe Facebook **Cartes Home Assistant et entraide Biwaire & Tazzdel** : https://www.facebook.com/share/g/1CZotd3ZxV/
 
+## Décor : tout peut se couper
+
+Chaque élément du décor a sa case dans l'éditeur visuel (« Affichage et options »), ou son option en YAML. Tout est affiché par défaut ; mets `false` pour cacher :
+
+```yaml
+asteroids: false    # astéroïdes qui dérivent
+comets: false       # comètes et étoiles filantes
+stars: false        # étoiles qui scintillent
+sun_sparkle: false  # étincelles autour du Soleil
+orbit: false        # planètes qui tournent (elles restent fixes)
+```
+
+## Déplacer les tuiles et les cartes
+
+Fais un appui long (une demi-seconde) sur une tuile du haut ou sur une carte du bas, puis glisse-la à l'endroit voulu : les autres se décalent pour lui faire de la place, et l'ordre est retenu sur cet appareil. Un simple appui ouvre toujours les détails. Le déplacement des cartes du bas marche en paysage ; en portrait, elles gardent leur ordre. Pour le couper, décoche « Déplacer les tuiles du haut » ou « Déplacer les cartes du bas » dans l'éditeur, ou en YAML :
+
+```yaml
+move_tiles: false   # tuiles du haut fixes
+move_cards: false   # cartes du bas fixes
+```
+
+## Cacher des tuiles ou des cartes
+
+Tu n'as pas besoin de toutes les tuiles ? Dans l'éditeur visuel (« Affichage et options »), coche celles que tu veux cacher : « Tuiles du haut à cacher » (Solaire, Maison, Batteries, Extérieur, Réseau, Voiture, Voiture 2, Voiture 3, Eau chaude, Chauffage, Piscine, Caméras) et « Cartes du bas à cacher » (Batteries, Météo, Réseau, Maison, Voitures). Les autres s'étalent pour prendre la place. En YAML :
+
+```yaml
+hide_tiles: [sol, ext, cam]   # sol, hou, bat, ext, grd, ev, ev2, ev3, ecs, pac, pool, cam
+hide_cards: [ev, grd]         # bat, ext, grd, hou, ev
+```
+
+Les cartes du bas qui restent gardent leur taille d'origine. Tu choisis où elles se placent avec « Position des cartes du bas » dans l'éditeur (au centre par défaut, à gauche ou à droite), ou en YAML : `bottom_align: left` (ou `right`, `center`).
+
+Pour tout cacher d'un coup en bas, l'option `bottom_cards: false` existe toujours.
+
+## Nom des planètes, des étoiles et de tout le décor (pour les petits et les grands)
+
+À la souris, une petite bulle donne le nom de ce qui est sous le pointeur, avec une courte phrase pour comprendre : les planètes, le Soleil, les astéroïdes, les étoiles filantes, les étoiles, les galaxies et les nébuleuses du fond.
+
+Au doigt : un appui sur une étoile, le Soleil, une galaxie, etc. affiche la bulle quelques secondes. Sur une planète, un appui court ouvre les détails comme avant, et un **appui long** affiche son nom.
+
+```yaml
+planet_names: false   # pour cacher toutes les bulles (affichées par défaut)
+```
+
+## Mode léger (iPhone, iPad et appareils lents)
+
+Sur certains iPhone, la page de Home Assistant peut se recharger toute seule quand la carte demande trop de mémoire. Le mode léger retire les flous derrière les tuiles et la lueur des anneaux, pour alléger l'affichage.
+
+Il n'est **pas activé par défaut** : sur Android et ordinateur, tu gardes tous les effets. Si tu as un iPhone ou un iPad et que la page se recharge toute seule, active-le dans l'éditeur (« Affichage et options » → « Mode léger »), ou en YAML :
+
+```yaml
+light: true   # mode léger (désactivé par défaut)
+```
+
+Un iPhone récent n'en a peut-être pas besoin : essaie d'abord sans, et active-le seulement si tu as des rechargements.
+
+Si ça recharge encore, désactive aussi dans l'éditeur « Planètes qui tournent », « Soleil qui pétille », « Astéroïdes » et « Pluie, neige et éclairs animés » (en YAML : `orbit: false`, `sun_sparkle: false`, `asteroids: false`, `effects: false`).
+
 ## Cartes liées (ouvrir une autre carte sans quitter celle-ci)
 
 Tu peux ajouter des boutons qui ouvrent une autre carte (par exemple ta carte de borne) dans une fenêtre, sans quitter la carte Système Solaire. Chaque bouton apparaît comme une tuile en haut. Dans l'éditeur visuel : **Cartes liées** → *Ajouter* → un nom, puis la configuration de l'autre carte. En YAML :
