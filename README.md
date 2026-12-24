@@ -14,9 +14,9 @@ Le décor classique reste celui par défaut : rien ne change pour ceux qui ont d
 decor: cosmos   # classique (par défaut) ou cosmos
 ```
 
-Le décor Cosmos ajoute aussi, tant que tu ne les coupes pas : la **Lune** qui tourne autour de la Terre et une **ceinture d'astéroïdes** en anneau autour du Soleil (mode orbite). Chacune se coupe avec une case dans l'éditeur, ou `moon: false` / `belt: false` en YAML. Tu peux aussi les activer avec le décor classique (`moon: true`, `belt: true`).
+La **Lune** est présente dans les deux décors, à côté de la Terre : elle tourne autour d'elle en mode orbite, et reste près d'elle sinon. Le décor Cosmos ajoute aussi une **ceinture d'astéroïdes** en anneau autour du Soleil (mode orbite). Chacune se coupe avec une case dans l'éditeur, ou `moon: false` / `belt: false` en YAML. Tu peux aussi activer la ceinture avec le décor classique (`belt: true`).
 
-**Pluton** est la 9ᵉ planète : elle apparaît à partir de 9 batteries.
+**Pluton** est la 9ᵉ planète : elle apparaît à partir de 9 batteries, ou dès que tu coches « Afficher toutes les planètes (Pluton compris), même sans batterie » (décors classique et Cosmos).
 
 ![Décor Cosmos](images/apercu-cosmos.jpg)
 
@@ -142,7 +142,7 @@ green_from: 15   # la planète commence à verdir (%)
 green_full: 95   # la planète est entièrement verte (%)
 ```
 
-Tu n'as pas 8 batteries mais tu veux voir tout le système solaire ? Coche **« Afficher les 8 planètes, même sans 8 batteries »** dans l'éditeur (rubrique Batteries), ou ajoute :
+Tu n'as pas 9 batteries mais tu veux voir tout le système solaire ? Coche **« Afficher toutes les planètes (Pluton compris), même sans batterie »** dans l'éditeur (rubrique Batteries), ou ajoute :
 
 ```yaml
 all_planets: true
@@ -208,6 +208,31 @@ Le support est donné uniquement pour la version officielle, non modifiée, de c
 ## 💬 Communauté
 
 Une question, une idée, besoin d'aide ? Rejoins le groupe Facebook **Cartes Home Assistant et entraide Biwaire & Tazzdel** : https://www.facebook.com/share/g/1CZotd3ZxV/
+
+## La Lune qui s'éclaire selon la phase
+
+Dans les deux décors, la Lune est à côté de la Terre (elle tourne autour d'elle en **mode orbite**). Elle prend maintenant la vraie forme de la phase du moment (croissant, quartier, gibbeuse, pleine lune) et s'éclaire d'un halo de plus en plus grand. Elle est éclairée à droite quand elle grandit, à gauche quand elle décroît (hémisphère nord).
+
+1. Ajoute l'intégration native **Moon** : Paramètres → Appareils et services → Ajouter une intégration → *Moon*. Elle crée `sensor.moon_phase` (les 8 phases).
+2. Facultatif, pour une forme exacte jour après jour : installe l'intégration personnalisée **Lunar Phase** (HACS), qui ajoute un capteur d'éclairage en % (par exemple `sensor.xxx_moon_illumination_fraction`). Sans lui, la carte utilise les 8 formes de la phase.
+3. La carte détecte les capteurs toute seule. Sinon, choisis-les dans l'éditeur visuel (**Phase de la Lune**, **Éclairage de la Lune**) ou en YAML.
+4. Couleur : **automatique** par défaut. Avec un capteur de hauteur de la Lune en degrés (l'intégration **Lunar Phase** en fournit un, par exemple `sensor.xxx_moon_altitude`), elle est blanche quand la Lune est haute et passe au jaune puis à l'orange en descendant vers l'horizon. Sans capteur de hauteur, elle reste blanche. Tu peux aussi imposer blanche, jaune, orange ou rouge.
+
+```yaml
+moon_phase: sensor.moon_phase
+moon_light: sensor.xxx_moon_illumination_fraction   # facultatif, en %
+moon_altitude: sensor.xxx_moon_altitude   # facultatif, en degrés
+moon_color: auto          # auto (défaut), blanc, jaune, orange ou rouge
+moon_red: input_boolean.lune_rouge   # facultatif
+```
+
+La couleur automatique se base sur la hauteur de la Lune dans le ciel, pas sur une éclipse.
+
+**Lune rouge (éclipse)** : aucun capteur ne la fournit. Crée un interrupteur `input_boolean` (Paramètres → Appareils et services → Entrées → Bouton bascule), choisis-le dans **Lune rouge** et allume-le les soirs d'éclipse : la Lune devient rouge à pleine intensité.
+
+## Planètes immobiles ou en orbite
+
+Dans le décor **Cosmos**, sans le mode orbite, les planètes ne bougent pas mais restent placées comme en orbite : sur des anneaux inclinés autour du Soleil, bien répartis. Active **orbite** pour les voir tourner (le curseur de vitesse apparaît alors). Le décor classique ne change pas.
 
 ## Décor : tout peut se couper
 
@@ -282,7 +307,7 @@ L'ancien réglage `light: true` fonctionne toujours : il correspond à `faible`.
 
 Un appareil récent n'en a peut-être pas besoin : essaie d'abord sans, puis monte d'un niveau seulement si ça saccade ou si la page se recharge.
 
-Si ça saccade encore en `max`, désactive aussi dans l'éditeur « Planètes qui tournent » et « Pluie, neige et éclairs animés » (en YAML : `orbit: false`, `effects: false`).
+Si ça saccade encore en `max`, désactive aussi dans l'éditeur « Planètes qui tournent » et « Éclairs animés » (en YAML : `orbit: false`, `effects: false`).
 
 ## Cartes liées (ouvrir une autre carte sans quitter celle-ci)
 
