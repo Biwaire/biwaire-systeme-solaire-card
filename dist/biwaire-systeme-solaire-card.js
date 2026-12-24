@@ -1313,7 +1313,7 @@ class BiwaireMaisonCard extends HTMLElement {
       const pl = box.children[i * 2], lb = box.children[i * 2 + 1], l = b.ph ? null : D.lvl[i], p = b.ph ? null : D.bp[i], t = b.ph ? null : D.tmp[i];
       lb.style.display = b.ph ? 'none' : '';
       const g = b.ph && c.empty_green ? 1 : l == null ? 0 : Math.pow(clamp((l - lo) / Math.max(1, hi - lo), 0, 1), 1.35);
-      (this._pa = this._pa || [])[i] = { el: pl, lb: lb, p: P[i], w: p, up: lb.classList.contains('up') };
+      const _o = (this._pa || [])[i]; (this._pa = this._pa || [])[i] = { el: pl, lb: lb, p: P[i], w: p, up: lb.classList.contains('up'), _ko: _o && _o.el === pl ? _o._ko : 0 };   // _ko : on garde le glissement du nom à chaque mise à jour de Home Assistant (sinon il repart de zéro = effet yoyo)
       const gi = pl.querySelector('.gr'); gi.style.opacity = g.toFixed(3); gi.style.filter = 'drop-shadow(0 0 var(--g) rgba(90,255,170,' + (g * .55).toFixed(2) + '))';
       pl.classList.toggle('chg', p != null && p > 10); pl.classList.toggle('dis', p != null && p < -10);
       lb.querySelector('small').textContent = b.name || 'Batterie ' + (i + 1);
