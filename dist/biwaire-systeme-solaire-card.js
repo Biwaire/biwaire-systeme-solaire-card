@@ -1020,7 +1020,7 @@ class BiwaireMaisonCard extends HTMLElement {
         const ft = xcSections(P).map(sc => sc.controls.find(x => /^(input_boolean|switch)\./.test(x.entity))).find(Boolean), au = ft && this._st(ft.entity) && this._st(ft.entity).state === 'on';
         const on = se ? se.state === 'on' : !!tm, v = tm ? 'Forcée' : se ? (on ? 'Marche' : 'Arrêt') : au ? 'Auto' : 'Arrêt';
         return { n: P.name || 'Piscine', ic: IC.pool, v, col: on || au ? '#5fd0ff' : '#fff', s: tm ? 'reste ' + tm : st0 ? st0[0] + ' → ' + st0[1] : '', cls: on || au ? '' : 'off' }; }
-      case 'ev': { return { n: 'Voiture', ic: IC.car, v: D.evSoc != null ? Math.round(D.evSoc) + ' %' : D.ev > 50 ? fw(D.ev) : '—', col: D.ev > 50 ? '#38bdf8' : '#fff',
+      case 'ev': { return { n: String(c.car_name || '').trim() || 'Voiture', ic: IC.car, v: D.evSoc != null ? Math.round(D.evSoc) + ' %' : D.ev > 50 ? fw(D.ev) : '—', col: D.ev > 50 ? '#38bdf8' : '#fff',
         s: D.ev > 50 ? 'En charge ' + fw(D.ev) : D.evRange != null ? Math.round(D.evRange) + ' km' : 'Pas en charge' }; }
       case 'ev2': { const v = c.car2 || {}, d = this._car2Data(), kw = d.pw != null && d.pw > 50 ? fw(d.pw) : null;
         return { n: v.name || 'Voiture 2', ic: IC.car, v: d.soc != null ? Math.round(d.soc) + ' %' : kw || (d.range != null ? Math.round(d.range) + ' km' : '—'), col: d.on ? '#38bdf8' : '#fff',
@@ -1116,11 +1116,11 @@ class BiwaireMaisonCard extends HTMLElement {
         + '<div class="stk">' + seg(D.fSol, '#facc15') + seg(D.fBat, '#34d399') + seg(D.fGrid, '#fb923c') + '</div></div>'; }
     const e = c.entities || {};
     const cars = [];
-    if (e.ev || e.ev_soc || (c.charger || {}).power_entity) cars.push({ n: 'Voiture', soc: D.evSoc, rg: D.evRange, on: D.ev > 50, pw: D.ev });
+    if (e.ev || e.ev_soc || (c.charger || {}).power_entity) cars.push({ n: String(c.car_name || '').trim() || 'Voiture', soc: D.evSoc, rg: D.evRange, on: D.ev > 50, pw: D.ev });
     [['car2', '_car2Data', 'Voiture 2'], ['car3', '_car3Data', 'Voiture 3']].forEach(([k, f, dn]) => { const v = c[k]; if (v && (v.soc || v.range || v.power || v.charging)) { const d = this[f](); cars.push({ n: v.name || dn, soc: d.soc, rg: d.range, on: d.on, pw: d.pw }); } });
     if (cars.length && !hc('ev')) { n++;
       const one = cars.length === 1, x = cars[0];
-      h += '<div class="lc" data-k="ev"><h5>' + (one ? 'Voiture' : 'Voitures') + '</h5><span class="dot" style="color:#22d3ee"></span>'
+      h += '<div class="lc" data-k="ev"><h5>' + (one ? es(x.n) : 'Voitures') + '</h5><span class="dot" style="color:#22d3ee"></span>'
         + (one ? (x.on ? '<div class="big" style="color:#7dd3fc">' + fw(x.pw).split(' ')[0] + '<small>' + fw(x.pw).split(' ')[1] + '</small></div>' : '<div class="big">' + (x.soc != null ? Math.round(x.soc) + '<small>%</small>' : '—') + '</div>')
           + '<div class="sub" style="color:#67e8f9">' + (x.on ? '· en charge' + (x.soc != null ? ' · ' + Math.round(x.soc) + ' %' : '') : x.rg != null ? Math.round(x.rg) + ' km' : 'pas en charge') + '</div>'
           : cars.map(v => '<div class="cr"><span>' + es(v.n) + '</span><b style="color:' + (v.on ? '#7dd3fc' : '#fff') + '">' + (v.soc != null ? Math.round(v.soc) + ' %' : '—') + (v.on ? ' · ⚡' + (v.pw != null && v.pw > 50 ? ' ' + fw(v.pw) : '') : v.rg != null ? ' · ' + Math.round(v.rg) + ' km' : '') + '</b></div>').join(''))
@@ -1610,7 +1610,7 @@ const PHOTOS = ['jour', 'nuageux', 'coucher', 'pluie', 'orage', 'neige', 'brouil
 const LBL = { opacity_top: 'Opacité des tuiles du haut (100 % = comme avant, moins = plus transparent)', opacity_bottom: 'Opacité des cartes du bas (100 % = comme avant, moins = plus transparent)', empty_green: 'Planètes sans batterie : les afficher toutes vertes (éclairées)', all_planets: 'Afficher toutes les planètes (Pluton compris), même sans batterie', tilt: 'Inclinaison des anneaux (degrés, 0 = à plat ; sans orbite, plats tant que non réglé)', orbit: 'Planètes en mouvement autour du Soleil', speed_slider: 'Curseur de vitesse sur la carte (quand les planètes sont en mouvement)', orbit_speed: 'Vitesse de départ des planètes (100 % = normale, moins = plus lent, plus = plus rapide)', planet: 'Planète (position de gauche à droite)', bottom_cards: 'Cartes d’infos en bas (Batteries, Météo, Réseau, Maison, Voiture)', green_from: 'La planète commence à verdir à', green_full: 'La planète est entièrement verte à', c3_name: 'Vide = « Voiture 3 ».', c3_soc: 'La tuile apparaît dès qu\'une batterie, une autonomie, une puissance ou « En charge » est choisie.', c3_range: 'Ex. : sensor.xxx_autonomie', c3_power: 'Ex. : sensor.xxx_puissance_recharge', c3_charging: 'Ex. : binary_sensor.xxx_en_charge · utile sans capteur de puissance.', c3_plug: 'Branchement', c3_time_left: 'Temps de charge restant', c3_lock: 'Verrou', c3_entities: 'Autres entités (affichées en touchant la tuile)',
   layout: 'Disposition de la carte', move_cards: 'Déplacer les cartes du bas (appui long puis glisser)', move_tiles: 'Déplacer les tuiles du haut (appui long puis glisser)', bottom_align: 'Position des cartes du bas quand certaines sont cachées', hide_cards: 'Cartes du bas à cacher (cocher celles dont tu n\'as pas besoin)', hide_tiles: 'Tuiles du haut à cacher (cocher celles dont tu n\'as pas besoin)', planet_names: 'Infobulles avec les noms (planètes, étoiles, astéroïdes…) à la souris ou au doigt', light: 'Mode léger (iPhone, tablettes Android, appareils lents)', cam_list: 'Caméras', light_list: 'Lumières, prises connectées, disjoncteurs à commander', linked_cards: 'Cartes liées', light_rooms: 'Pièces (facultatif)', 
   gi_limit: 'Puissance souscrite (kW, 0 = pas d\'alerte)', gi_alert: 'Prévenir à partir de (% de la puissance souscrite)', gi_sound: 'Alerte sonore en cas de dépassement',
-  brand: 'Marque des batteries', sun_sparkle: 'Soleil qui pétille quand la production est élevée', sun_threshold: 'Seuil de production pour faire pétiller le Soleil (W)', asteroids: 'Astéroïdes animés', comets: 'Comètes et étoiles filantes', stars: 'Étoiles qui scintillent', decor: 'Décor de fond', belt: 'Ceinture d\'astéroïdes en anneau autour du Soleil (mode orbite)', moon_phase: 'Phase de la Lune (vide = détection automatique)', moon_light: 'Éclairage de la Lune en % (facultatif, vide = détection automatique)', moon_color: 'Couleur de la Lune', moon_altitude: 'Hauteur de la Lune en ° (facultatif, vide = détection automatique)', moon_red: 'Lune rouge (interrupteur facultatif)', moon: 'La Lune près de la Terre (elle tourne autour en mode orbite)', satellites: 'Lunes des autres planètes (mode orbite, écran assez grand)', brand_text: 'Marque (texte libre)',
+  brand: 'Marque des batteries', car_name: 'Nom de la voiture 1', sun_sparkle: 'Soleil qui pétille quand la production est élevée', sun_threshold: 'Seuil de production pour faire pétiller le Soleil (W)', asteroids: 'Astéroïdes animés', comets: 'Comètes et étoiles filantes', stars: 'Étoiles qui scintillent', decor: 'Décor de fond', belt: 'Ceinture d\'astéroïdes en anneau autour du Soleil (mode orbite)', moon_phase: 'Phase de la Lune (vide = détection automatique)', moon_light: 'Éclairage de la Lune en % (facultatif, vide = détection automatique)', moon_color: 'Couleur de la Lune', moon_altitude: 'Hauteur de la Lune en ° (facultatif, vide = détection automatique)', moon_red: 'Lune rouge (interrupteur facultatif)', moon: 'La Lune près de la Terre (elle tourne autour en mode orbite)', satellites: 'Lunes des autres planètes (mode orbite, écran assez grand)', brand_text: 'Marque (texte libre)',
   pv: 'Production solaire (W)', grid: 'Réseau (W, positif = achat)', house: 'Consommation maison (W, facultatif)', house_t: 'Maison (température intérieure)', house_energy: 'Consommation maison du jour (kWh)',
   ev: 'Recharge voiture (W)', ev_soc: 'Batterie de la voiture (%)', ev_range: 'Autonomie de la voiture (km)', ev_lock: 'Verrou de la voiture',
   weather: 'Météo', sun: 'Soleil', moon: 'Phase de la lune (facultatif)', scene: 'Photo affichée', effects: 'Éclairs animés',
@@ -1649,7 +1649,7 @@ const HELP = {
   hp_power: 'Ex. : sensor.…_pac_puissance', si_price: 'Sert à estimer la valeur de la production si vous n\'avez pas de capteur d\'économies.',
   gi_hp: 'Ex. : sensor.…_hp_today', gi_hc: 'Ex. : sensor.…_hc_today', gi_period: 'Ex. : sensor.…_periode_tarifaire',
   v_image: 'Vide = garage vide. Photo détourée (fond transparent, .png ou .webp) placée dans /config/www/ · Ex. : /local/ma_voiture.png',
-  c2_name: 'Vide = « Voiture 2 ».', c2_soc: 'La tuile apparaît dès qu\'une batterie, une autonomie, une puissance ou « En charge » est choisie.', c2_range: 'Ex. : sensor.xxx_autonomie',
+  c2_name: 'Vide = « Voiture 2 ».', car_name: 'Vide = « Voiture ». Ex. : le nom ou le modèle de ta voiture.', c2_soc: 'La tuile apparaît dès qu\'une batterie, une autonomie, une puissance ou « En charge » est choisie.', c2_range: 'Ex. : sensor.xxx_autonomie',
   c2_power: 'Ex. : sensor.xxx_puissance_recharge', c2_charging: 'Ex. : binary_sensor.xxx_en_charge · utile sans capteur de puissance.',
   v_size: '100 = taille normale du garage.', v_x: 'Négatif = vers la gauche.', v_y: 'Négatif = vers le haut.',
   invert_grid: 'Si l\'achat s\'affiche comme une vente.', invert_bat: 'Inverse le sens de toutes les batteries.'
@@ -1665,8 +1665,10 @@ const SCHEMA = [
   { type: 'grid', name: '', schema: [{ name: 'brand', selector: { select: { mode: 'dropdown', options: [{ value: 'zendure', label: 'ZENDURE' }, { value: 'izypower', label: 'IZYPOWER' }, { value: 'isypower', label: 'ISYPOWER' }, { value: 'neutre', label: 'Autre / sans marque' }] } } }, { name: 'brand_text', selector: { text: {} } }] },
   { type: 'expandable', name: 'entities', title: 'Capteurs (vides = détection automatique)', icon: 'mdi:flash', schema: [
     { type: 'grid', name: '', schema: [{ name: 'pv', selector: SENSOR }, { name: 'grid', selector: SENSOR }, { name: 'house', selector: SENSOR }, { name: 'house_energy', selector: SENSOR },
-      { name: 'ev', selector: SENSOR }, { name: 'ev_soc', selector: SENSOR }, { name: 'ev_range', selector: SENSOR }, { name: 'ev_lock', selector: { entity: { domain: ['lock', 'sensor', 'binary_sensor'] } } }] }] },
+      ] }] },
   { type: 'expandable', name: '', flatten: true, title: 'Météo', icon: 'mdi:weather-partly-snowy-rainy', schema: [{ name: 'weather', selector: { entity: { domain: 'weather' } } }] },
+  { type: 'expandable', name: 'car1', title: 'Première voiture', icon: 'mdi:car-electric', schema: [
+    { type: 'grid', name: '', schema: [{ name: 'car_name', selector: { text: {} } }, { name: 'ev_soc', selector: SENSOR }, { name: 'ev_range', selector: SENSOR }, { name: 'ev', selector: SENSOR }, { name: 'ev_lock', selector: { entity: { domain: ['lock', 'sensor', 'binary_sensor'] } } }] }] },
   { type: 'expandable', name: 'car2', title: 'Deuxième voiture (tuile en option)', icon: 'mdi:car-multiple', schema: [
     { type: 'grid', name: '', schema: [{ name: 'c2_name', selector: { text: {} } }, { name: 'c2_soc', selector: SENSOR }, { name: 'c2_range', selector: SENSOR }, { name: 'c2_power', selector: SENSOR },
       { name: 'c2_charging', selector: { entity: { domain: ['binary_sensor', 'input_boolean', 'switch'] } } }, { name: 'c2_plug', selector: { entity: {} } }, { name: 'c2_time_left', selector: SENSOR }, { name: 'c2_lock', selector: { entity: { domain: ['lock', 'sensor', 'binary_sensor'] } } }] },
@@ -1720,6 +1722,7 @@ function toForm(c) {
   const si = c.solar_info || {}; d.solar_info = { si_today: si.today || '', si_month: si.month || '', si_year: si.year || '', si_total: si.total || '', si_savings: si.savings || '', si_price: si.price, si_entities: ids(si.entities) };
   const gi = c.grid_info || {}; d.grid_info = { gi_limit: gi.limit != null ? +gi.limit : 0, gi_alert: gi.alert != null ? +gi.alert : 90, gi_sound: gi.sound !== false, gi_day: gi.day || '', gi_hp: gi.hp || '', gi_hc: gi.hc || '', gi_cost: gi.cost || '', gi_export: gi.export || '', gi_period: gi.period || '', gi_entities: ids(gi.entities) };
   const v = c.vehicle || {}; d.vehicle = { v_show: v.show !== false, v_image: v.image || '', v_size: v.size != null ? v.size : 100, v_x: v.x || 0, v_y: v.y || 0, v_flip: !!v.flip, v_entities: ids(v.entities) };
+  { const ee = c.entities || {}; d.car1 = { car_name: c.car_name || '', ev_soc: ee.ev_soc || '', ev_range: ee.ev_range || '', ev: ee.ev || '', ev_lock: ee.ev_lock || '' }; delete d.car_name; d.entities = Object.assign({}, ee); ['ev', 'ev_soc', 'ev_range', 'ev_lock'].forEach(x => { delete d.entities[x]; }); }
   const c2 = c.car2 || {}; d.car2 = { c2_entities: ids(c2.entities) }; CAR2.forEach(x => { d.car2['c2_' + x] = c2[x] || ''; });
   const c3_ = c.car3 || {}; d.car3 = { c3_entities: ids(c3_.entities) }; CAR2.forEach(x => { d.car3['c3_' + x] = c3_[x] || ''; });
   const tp = Object.assign({}, c.temperatures || {}); if ('house' in tp) { tp.house_t = tp.house; delete tp.house; } d.temperatures = tp;
@@ -1757,7 +1760,9 @@ function fromForm(d, type, prev) {
     if (k === 'scene') { if (d[k] && d[k] !== 'auto') c.scene = d[k]; return; }
     if (k === 'brand_text') { const v = (d[k] || '').trim(); if (v) c[k] = v; return; }
     if (k === 'temperatures') { const t = Object.assign({}, d[k] || {}); if ('house_t' in t) { t.house = t.house_t; delete t.house_t; } const v = clean(t); if (v) c[k] = v; return; }
-    if (k === 'entities' || k === 'solcast' || k === 'tariffs') { const v = clean(d[k]); if (v) c[k] = v; return; }
+    if (k === 'entities') { const v = clean(d[k]); if (v) c.entities = Object.assign({}, c.entities || {}, v); return; }
+    if (k === 'car1') { const f = d[k] || {}, nm = String(f.car_name || '').trim(), w = {}; if (nm) c.car_name = nm; ['ev', 'ev_soc', 'ev_range', 'ev_lock'].forEach(x => { const v = String(f[x] || '').trim(); if (v) w[x] = v; }); if (Object.keys(w).length) c.entities = Object.assign({}, c.entities || {}, w); return; }
+    if (k === 'solcast' || k === 'tariffs') { const v = clean(d[k]); if (v) c[k] = v; return; }
     if (k === 'images' || k === 'scene' || k === 'effects') return;
     if (k === 'images_') { const f = d[k] || {}, o = {}; PHOTOS.forEach(p => { const v = String(f['img_' + p] || '').trim(); if (v) o[p] = v; }); if (Object.keys(o).length) c.images = o; return; }
     if (k === 'vehicle') {

@@ -209,7 +209,13 @@ Le support est donné uniquement pour la version officielle, non modifiée, de c
 
 Une question, une idée, besoin d'aide ? Rejoins le groupe Facebook **Cartes Home Assistant et entraide Biwaire & Tazzdel** : https://www.facebook.com/share/g/1CZotd3ZxV/
 
-## Les lunes des autres planètes (facultatif)
+## Nom de la voiture 1
+
+Dans l'éditeur visuel, la rubrique **Première voiture** (comme pour la deuxième et la troisième) te permet de choisir son nom et ses capteurs (batterie, autonomie, recharge, verrou). En YAML : `car_name: Ma voiture`. Vide, elle s'appelle « Voiture ». La deuxième et la troisième voiture ont déjà leur propre nom.
+
+## Les lunes des autres planètes
+
+![Les lunes des planètes](images/apercu-lunes.jpg)
 
 En **mode orbite**, la carte affiche les principales lunes : Phobos et Déimos (Mars), Io, Europe, Ganymède et Callisto (Jupiter), Titan (Saturne), Triton (Neptune) et Charon (Pluton). Uranus a aussi les siennes : Miranda, Ariel, Umbriel, Titania et Obéron. Elles tournent autour de leur planète, dans le même sens que les planètes.
 
