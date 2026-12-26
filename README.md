@@ -209,6 +209,14 @@ Le support est donné uniquement pour la version officielle, non modifiée, de c
 
 Une question, une idée, besoin d'aide ? Rejoins le groupe Facebook **Cartes Home Assistant et entraide Biwaire & Tazzdel** : https://www.facebook.com/share/g/1CZotd3ZxV/
 
+## Les lunes des autres planètes (facultatif)
+
+En **mode orbite**, la carte affiche les principales lunes : Phobos et Déimos (Mars), Io, Europe, Ganymède et Callisto (Jupiter), Titan (Saturne), Triton (Neptune) et Charon (Pluton). Uranus a aussi les siennes : Miranda, Ariel, Umbriel, Titania et Obéron. Elles tournent autour de leur planète, dans le même sens que les planètes.
+
+- Passe la souris sur une lune, ou touche-la sur tablette et téléphone, pour afficher sa description.
+- **Activées par défaut.** Pour les couper : éditeur visuel, réglage **Satellites** → *Aucune*, ou en YAML `satellites: off`.
+- Elles s'affichent sur tous les écrans (elles sont petites sur un téléphone) et se cachent en mode lumière réduite.
+
 ## La Lune qui s'éclaire selon la phase
 
 Dans les deux décors, la Lune est à côté de la Terre (elle tourne autour d'elle en **mode orbite**). Elle prend maintenant la vraie forme de la phase du moment (croissant, quartier, gibbeuse, pleine lune) et s'éclaire d'un halo de plus en plus grand. Elle est éclairée à droite quand elle grandit, à gauche quand elle décroît (hémisphère nord).
